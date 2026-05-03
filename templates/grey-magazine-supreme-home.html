@@ -21,13 +21,20 @@
       --font-serif: "Playfair Display", "Times New Roman", Times, Georgia, serif;
       --font-sans: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --radius-btn: 4px;
-      --container: min(1180px, 100% - 2rem);
+      --content-max: 1180px;
+      --page-pad-inline: clamp(0.875rem, 4.2vw, 1.25rem);
     }
 
     *,
     *::before,
     *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -38,9 +45,14 @@
       font-size: 15px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-wrap: break-word;
     }
 
-    img {
+    img,
+    svg,
+    video {
       max-width: 100%;
       height: auto;
       vertical-align: middle;
@@ -57,11 +69,13 @@
     }
 
     .wrap {
-      width: var(--container);
+      box-sizing: border-box;
+      width: min(var(--content-max), 100%);
       margin-inline: auto;
+      padding-left: max(var(--page-pad-inline), env(safe-area-inset-left, 0px));
+      padding-right: max(var(--page-pad-inline), env(safe-area-inset-right, 0px));
     }
 
-    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -117,6 +131,11 @@
       gap: clamp(1rem, 4vw, 3rem);
       align-items: end;
       justify-items: center;
+      min-width: 0;
+    }
+
+    .logos-row > * {
+      min-width: 0;
     }
 
     @media (max-width: 640px) {
@@ -131,6 +150,7 @@
       width: 100%;
       max-width: 420px;
       text-align: center;
+      min-width: 0;
     }
 
     .gm-lockup {
@@ -274,9 +294,11 @@
       padding: 0.9rem 1rem;
       text-decoration: none;
       white-space: nowrap;
+      max-width: 100%;
+      text-align: left;
+      hyphens: auto;
     }
 
-    .primary-nav__item > a:hover {
       background: rgba(255, 255, 255, 0.6);
       text-decoration: none;
     }
@@ -302,9 +324,9 @@
       gap: 0.35rem;
       padding: 0.9rem 1rem;
       user-select: none;
+      max-width: 100%;
+      box-sizing: border-box;
     }
-
-    details.nav-dropdown summary::-webkit-details-marker {
       display: none;
     }
 
@@ -351,14 +373,22 @@
       .primary-nav {
         flex-direction: column;
         align-items: stretch;
+        min-width: 0;
+      }
+
+      details.nav-dropdown,
+      .primary-nav__item {
+        min-width: 0;
       }
 
       .primary-nav__item > a {
         border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        white-space: normal;
       }
 
       details.nav-dropdown summary {
         border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        white-space: normal;
       }
     }
 
@@ -376,7 +406,7 @@
       text-transform: uppercase;
       margin: 0 0 0.75rem;
       line-height: 1.25;
-      max-width: 52ch;
+      max-width: min(52ch, 100%);
       margin-inline: auto;
     }
 
@@ -387,6 +417,7 @@
       font-size: clamp(1rem, 2vw, 1.35rem);
       margin: 0 0 1.75rem;
       color: var(--text-dark);
+      max-width: 100%;
     }
 
     .intro__actions {
@@ -394,6 +425,13 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       justify-content: center;
+    }
+
+    @media (max-width: 400px) {
+      .intro__actions .btn {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
     }
 
     /* --- Hero --- */
@@ -408,11 +446,16 @@
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(0, 0.95fr);
       gap: clamp(1.25rem, 3vw, 2.75rem);
       align-items: center;
+      min-width: 0;
+    }
+
+    .hero__grid > * {
+      min-width: 0;
     }
 
     @media (max-width: 960px) {
       .hero__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .hero__grid .hero__trophy {
@@ -457,15 +500,20 @@
       border: 1px solid rgba(0, 0, 0, 0.06);
     }
 
+    figure.aspect-box {
+      margin: 0;
+    }
+
     .aspect-box img {
       width: 100%;
       height: 100%;
+      max-width: 100%;
       object-fit: cover;
     }
 
     .hero__center {
       text-align: center;
-      padding: 0 0.5rem;
+      padding-inline: clamp(0, 2vw, 0.5rem);
     }
 
     .hero__center h2 {
@@ -483,7 +531,7 @@
       font-style: italic;
       font-size: clamp(0.95rem, 1.65vw, 1.08rem);
       margin: 0 0 1.5rem;
-      max-width: 36ch;
+      max-width: min(36ch, 100%);
       margin-inline: auto;
       line-height: 1.45;
     }
@@ -525,6 +573,12 @@
       justify-content: center;
     }
 
+    @media (max-width: 400px) {
+      .hero__cta .btn {
+        width: 100%;
+      }
+    }
+
     /* Hero gallery */
     .hero__right {
       max-width: 380px;
@@ -534,8 +588,9 @@
 
     .hero-gallery {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(8px, 1.8vw, 12px);
+      min-width: 0;
     }
 
     .hero-gallery .aspect-box {
@@ -563,20 +618,26 @@
 
     .split-feature__grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(2rem, 5vw, 4rem);
       align-items: start;
+      min-width: 0;
+    }
+
+    .split-feature__grid > * {
+      min-width: 0;
     }
 
     @media (max-width: 768px) {
       .split-feature__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     .split-card {
       text-align: center;
       padding: 0 clamp(0.25rem, 2vw, 1rem);
+      overflow-x: clip;
     }
 
     .split-card .mini-logo-row {
@@ -601,13 +662,21 @@
       font-style: italic;
       font-size: clamp(1rem, 2vw, 1.08rem);
       line-height: 1.55;
-      max-width: 38ch;
+      max-width: min(38ch, 100%);
       margin: 0 auto 1.5rem;
+      padding-inline: 0;
+    }
+
+    .split-card .mag-cover-wrap {
+      max-width: min(280px, 92vw);
+      width: 100%;
+      margin: 0 auto 1.5rem;
+      padding: 0.5rem 1rem;
     }
 
     .split-card .mag-cover {
-      max-width: 280px;
-      margin: 0 auto 1.5rem;
+      max-width: 100%;
+      margin: 0;
       transform: rotate(-4deg);
     }
 
@@ -633,6 +702,11 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(1.25rem, 3vw, 2rem);
+      min-width: 0;
+    }
+
+    .cta-grid > * {
+      min-width: 0;
     }
 
     @media (max-width: 1024px) {
@@ -650,6 +724,7 @@
     .cta-tile {
       text-align: center;
       padding: 0.5rem;
+      min-width: 0;
     }
 
     .cta-tile__img .aspect-box {
@@ -664,6 +739,14 @@
       font-size: clamp(0.95rem, 1.4vw, 1.05rem);
       margin: 0 0 1rem;
       line-height: 1.35;
+      overflow-wrap: break-word;
+      max-width: 100%;
+      padding-inline: 0;
+    }
+
+    .awards-logo-ph {
+      max-width: min(200px, 100%);
+      height: auto !important;
     }
 
     /* --- Footer banner --- */
@@ -680,7 +763,7 @@
       font-size: clamp(1rem, 2.35vw, 1.42rem);
       margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
       line-height: 1.35;
-      max-width: 48ch;
+      max-width: min(48ch, 100%);
       margin-inline: auto;
     }
 
@@ -688,8 +771,13 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(0.65rem, 2vw, 1rem);
-      max-width: 960px;
+      width: min(960px, 100%);
       margin-inline: auto;
+      min-width: 0;
+    }
+
+    .portrait-row > * {
+      min-width: 0;
     }
 
     @media (max-width: 640px) {
@@ -707,9 +795,12 @@
 
     footer.site-meta {
       text-align: center;
-      padding: 1rem 1rem 2rem;
+      padding: 1rem max(var(--page-pad-inline), env(safe-area-inset-right, 0px)) 2rem max(var(--page-pad-inline), env(safe-area-inset-left, 0px));
       font-size: 0.75rem;
       color: rgba(0, 0, 0, 0.45);
+      box-sizing: border-box;
+      max-width: min(var(--content-max), 100%);
+      margin-inline: auto;
     }
   </style>
 </head>
@@ -854,11 +945,13 @@
             <span class="mini-brand">Grey Magazine</span>
           </div>
           <p class="split-body">Elevating Africa’s leading entrepreneurs, brands, and innovators.</p>
-          <figure class="mag-cover aspect-box">
-            <span class="dim-label">300 × 400</span>
-            <img width="300" height="400" loading="lazy" decoding="async" alt=""
-              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect fill='%23ddd' width='300' height='400'/%3E%3Ctext x='50%25' y='48%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='13'%3ECover%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23bbb' font-size='12'%3E300 × 400%3C/text%3E%3C/svg%3E" />
-          </figure>
+          <div class="mag-cover-wrap">
+            <figure class="mag-cover aspect-box">
+              <span class="dim-label">300 × 400</span>
+              <img width="300" height="400" loading="lazy" decoding="async" alt=""
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect fill='%23ddd' width='300' height='400'/%3E%3Ctext x='50%25' y='48%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='13'%3ECover%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23bbb' font-size='12'%3E300 × 400%3C/text%3E%3C/svg%3E" />
+            </figure>
+          </div>
           <div class="btn-wrap">
             <a class="btn btn--gold" href="#">Feature in the Magazine</a>
           </div>
