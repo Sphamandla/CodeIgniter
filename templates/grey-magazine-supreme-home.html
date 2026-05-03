@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grey Magazine &amp; Supreme Industry Awards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f5f5f5;
+      --text-dark: #333333;
+      --black: #000000;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --gold-deep: #8f6b1f;
+      --gold-1: #b8912a;
+      --gold-mid: #c9a227;
+      --gold-2: #d4af37;
+      --gold-light: #dcc062;
+      --gold-btn-text: #1a1508;
+      --nav-bg: #ececec;
+      --border-soft: rgba(0, 0, 0, 0.12);
+      --font-serif: "Playfair Display", "Times New Roman", Times, Georgia, serif;
+      --font-sans: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-btn: 4px;
+      --content-max: 1180px;
+      --page-pad-inline: clamp(0.875rem, 4.2vw, 1.25rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text-dark);
+      background: var(--white);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-wrap: break-word;
+    }
+
+    img,
+    svg,
+    video {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      box-sizing: border-box;
+      width: min(var(--content-max), 100%);
+      margin-inline: auto;
+      padding-left: max(var(--page-pad-inline), env(safe-area-inset-left, 0px));
+      padding-right: max(var(--page-pad-inline), env(safe-area-inset-right, 0px));
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.95rem 1.85rem;
+      min-height: 48px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease, filter 0.2s ease;
+      text-decoration: none;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--muted,
+    .btn--gold {
+      color: var(--gold-btn-text);
+      border: 1px solid rgba(60, 45, 8, 0.35);
+      background: linear-gradient(
+        165deg,
+        var(--gold-deep) 0%,
+        var(--gold-1) 22%,
+        var(--gold-mid) 48%,
+        var(--gold-2) 72%,
+        var(--gold-light) 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn--muted:hover,
+    .btn--gold:hover {
+      filter: brightness(1.05);
+      text-decoration: none;
+    }
+
+    /* --- Header logos --- */
+    .site-header {
+      padding: 2rem 0 1rem;
+    }
+
+    .logos-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1rem, 4vw, 3rem);
+      align-items: end;
+      justify-items: center;
+      min-width: 0;
+    }
+
+    .logos-row > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .logos-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .logo-slot {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .gm-lockup {
+      position: relative;
+      width: min(380px, 100%);
+      margin-inline: auto;
+      aspect-ratio: 380 / 100;
+      min-height: 72px;
+      display: grid;
+      place-items: center;
+      border-radius: 2px;
+      border: 1px dashed rgba(0, 0, 0, 0.18);
+      background: var(--off-white);
+    }
+
+    .gm-lockup::before {
+      content: "GM";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: clamp(3.25rem, 16vw, 5.75rem);
+      font-weight: 600;
+      color: var(--gold-soft);
+      pointer-events: none;
+      letter-spacing: -0.06em;
+      z-index: 0;
+    }
+
+    .gm-lockup img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 2;
+      padding: 4px;
+    }
+
+    .gm-lockup .gm-lockup-fallback {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 4.2vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-align: center;
+      padding: 0 0.5rem;
+      line-height: 1.1;
+    }
+
+    /* When you ship a logo image, un-comment the <img> inside .gm-lockup and add .has-logo-image to hide the dashed frame + wordmark */
+    .gm-lockup.has-logo-image {
+      border: none;
+      background: transparent;
+    }
+
+    .gm-lockup.has-logo-image .gm-lockup-fallback {
+      display: none;
+    }
+
+    .gm-lockup .gm-dim {
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.4);
+      z-index: 3;
+      pointer-events: none;
+      font-family: var(--font-sans);
+    }
+
+    .gm-lockup.has-logo-image .gm-dim {
+      display: none;
+    }
+
+    .logo-slot--awards {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .awards-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .trophy-icon {
+      width: clamp(42px, 8vw, 56px);
+      height: clamp(42px, 8vw, 56px);
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .logo-slot--awards .brand-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.8vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-align: center;
+      line-height: 1.2;
+      max-width: 16ch;
+    }
+
+    /* --- Nav --- */
+    .site-nav-bar {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      margin-top: 1rem;
+    }
+
+    .nav-bar-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      gap: 0;
+    }
+
+    .nav-controls-row {
+      display: none;
+      width: 100%;
+      flex-shrink: 0;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 52px;
+    }
+
+    .nav-toggle-input {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .nav-burger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      padding: 11px;
+      margin: 0;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      border-radius: var(--radius-btn);
+      background: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .nav-burger-line {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: var(--text-dark);
+      border-radius: 1px;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    .nav-controls-row.nav-open .nav-burger-line:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .nav-controls-row.nav-open .nav-burger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .nav-controls-row.nav-open .nav-burger-line:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .primary-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .primary-nav__item > a {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.9rem 1rem;
+      text-decoration: none;
+      white-space: nowrap;
+      max-width: 100%;
+      text-align: left;
+      hyphens: auto;
+    }
+
+    .primary-nav__item > a:hover {
+      background: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+    }
+
+    .nav-submenu-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-inline-start: auto;
+      color: rgba(51, 51, 51, 0.75);
+      transition: transform 0.2s ease;
+    }
+
+    .nav-submenu-icon svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    details.nav-dropdown {
+      position: relative;
+    }
+
+    details.nav-dropdown summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1rem;
+      user-select: none;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: start;
+      position: relative;
+    }
+
+    details.nav-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.nav-dropdown summary::marker,
+    details.nav-dropdown summary::-moz-list-bullet {
+      display: none;
+    }
+
+    details.nav-dropdown[open] summary .nav-submenu-icon {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-submenu-icon,
+      .nav-burger-line {
+        transition: none;
+      }
+    }
+
+    .sr-only-nav {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    details.nav-dropdown summary:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    details.nav-dropdown[open] summary {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .dropdown-panel {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      min-width: 200px;
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      z-index: 50;
+      padding: 0.35rem 0;
+    }
+
+    .dropdown-panel a {
+      display: block;
+      padding: 0.55rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .dropdown-panel a:hover {
+      background: var(--off-white);
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav-bar-flex {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        justify-content: flex-start;
+      }
+
+      .nav-controls-row {
+        display: flex;
+        order: 0;
+      }
+
+      .primary-nav {
+        display: none;
+        order: 1;
+        flex-direction: column;
+        align-items: stretch;
+        align-self: stretch;
+        min-width: 0;
+        flex: 0 0 auto;
+        max-height: min(70vh, 520px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        padding-bottom: 0.5rem;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .primary-nav.is-open {
+        display: flex;
+      }
+
+      details.nav-dropdown .dropdown-panel {
+        position: static;
+        border: none;
+        box-shadow: none;
+        padding: 0 0 0.5rem 1.25rem;
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      details.nav-dropdown,
+      .primary-nav__item {
+        min-width: 0;
+      }
+
+      .primary-nav__item > a {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        white-space: normal;
+      }
+
+      details.nav-dropdown summary {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        white-space: normal;
+      }
+    }
+
+    body.nav-drawer-open {
+      overflow: hidden;
+    }
+
+    @supports selector(:focus-visible) {
+      .nav-toggle-input:focus-visible + .nav-burger {
+        outline: 2px solid var(--gold-mid);
+        outline-offset: 2px;
+      }
+    }
+
+    /* --- Intro --- */
+    .intro {
+      text-align: center;
+      padding: clamp(2rem, 5vw, 3.25rem) 0;
+    }
+
+    .intro__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+      line-height: 1.25;
+      max-width: min(52ch, 100%);
+      margin-inline: auto;
+    }
+
+    .intro__tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      margin: 0 0 1.75rem;
+      color: var(--text-dark);
+      max-width: 100%;
+    }
+
+    .intro__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    @media (max-width: 400px) {
+      .intro__actions .btn {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+    }
+
+    /* --- Hero --- */
+    .hero {
+      background: linear-gradient(180deg, #ebebeb 0%, var(--white) 72%);
+      padding: clamp(1.75rem, 4vw, 3rem) 0;
+      border-block: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: clamp(1.25rem, 3vw, 2.75rem);
+      align-items: center;
+      min-width: 0;
+    }
+
+    .hero__grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 960px) {
+      .hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero__grid .hero__trophy {
+        order: 1;
+      }
+
+      .hero__grid .hero__center {
+        order: 2;
+      }
+
+      .hero__grid .hero__right {
+        order: 3;
+      }
+    }
+
+    .aspect-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #e0e0e0, #fafafa);
+    }
+
+    .aspect-box span.dim-label {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+
+    .hero__trophy .aspect-box {
+      aspect-ratio: 4 / 5;
+      max-height: min(440px, 58vh);
+      margin-inline: auto;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    figure.aspect-box {
+      margin: 0;
+    }
+
+    .aspect-box img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    .hero__center {
+      text-align: center;
+      padding-inline: clamp(0, 2vw, 0.5rem);
+    }
+
+    .hero__center h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.15vw, 1.42rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 1rem;
+      line-height: 1.3;
+    }
+
+    .hero__center .lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 1.65vw, 1.08rem);
+      margin: 0 0 1.5rem;
+      max-width: min(36ch, 100%);
+      margin-inline: auto;
+      line-height: 1.45;
+    }
+
+    .countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 1.65rem;
+      font-family: var(--font-serif);
+    }
+
+    .countdown__value {
+      font-size: clamp(2.75rem, 6vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      padding-right: clamp(0.65rem, 2vw, 1rem);
+    }
+
+    .countdown__divider {
+      width: 1px;
+      align-self: stretch;
+      background: rgba(0, 0, 0, 0.25);
+      min-height: 2.85rem;
+    }
+
+    .countdown__unit {
+      font-size: clamp(0.82rem, 1.35vw, 0.92rem);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding-left: clamp(0.65rem, 2vw, 1rem);
+      writing-mode: horizontal-tb;
+    }
+
+    .hero__cta {
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (max-width: 400px) {
+      .hero__cta .btn {
+        width: 100%;
+      }
+    }
+
+    /* Hero gallery */
+    .hero__right {
+      max-width: 380px;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .hero-gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(8px, 1.8vw, 12px);
+      min-width: 0;
+    }
+
+    .hero-gallery .aspect-box {
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-gallery__below {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: var(--font-sans);
+    }
+
+    .hero-gallery__below a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Two-column feature --- */
+    .split-feature {
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+    }
+
+    .split-feature__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+      min-width: 0;
+    }
+
+    .split-feature__grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 768px) {
+      .split-feature__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .split-card {
+      text-align: center;
+      padding: 0 clamp(0.25rem, 2vw, 1rem);
+      overflow-x: clip;
+    }
+
+    .split-card .mini-logo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .split-card .mini-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+    }
+
+    .split-card .split-body {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.08rem);
+      line-height: 1.55;
+      max-width: min(38ch, 100%);
+      margin: 0 auto 1.5rem;
+      padding-inline: 0;
+    }
+
+    .split-card .mag-cover-wrap {
+      max-width: min(280px, 92vw);
+      width: 100%;
+      margin: 0 auto 1.5rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .split-card .mag-cover {
+      max-width: 100%;
+      margin: 0;
+      transform: rotate(-4deg);
+    }
+
+    .split-card .mag-cover .aspect-box {
+      aspect-ratio: 3 / 4;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .split-card .btn-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* --- Four-column grid --- */
+    .cta-grid-section {
+      background: var(--off-white);
+      padding: clamp(2rem, 4vw, 3.25rem) 0;
+      border-block: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.25rem, 3vw, 2rem);
+      min-width: 0;
+    }
+
+    .cta-grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .cta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .cta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cta-tile {
+      text-align: center;
+      padding: 0.5rem;
+      min-width: 0;
+    }
+
+    .cta-tile__img .aspect-box {
+      aspect-ratio: 4 / 3;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .cta-tile__text {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+      margin: 0 0 1rem;
+      line-height: 1.35;
+      overflow-wrap: break-word;
+      max-width: 100%;
+      padding-inline: 0;
+    }
+
+    .awards-logo-ph {
+      max-width: min(200px, 100%);
+      height: auto !important;
+    }
+
+    /* --- Footer banner --- */
+    .closing {
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      text-align: center;
+    }
+
+    .closing h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      font-size: clamp(1rem, 2.35vw, 1.42rem);
+      margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.35;
+      max-width: min(48ch, 100%);
+      margin-inline: auto;
+    }
+
+    .portrait-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.65rem, 2vw, 1rem);
+      width: min(960px, 100%);
+      margin-inline: auto;
+      min-width: 0;
+    }
+
+    .portrait-row > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .portrait-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .portrait-row .aspect-box {
+      aspect-ratio: 3 / 5;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    footer.site-meta {
+      text-align: center;
+      padding: 1rem max(var(--page-pad-inline), env(safe-area-inset-right, 0px)) 2rem max(var(--page-pad-inline), env(safe-area-inset-left, 0px));
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.45);
+      box-sizing: border-box;
+      max-width: min(var(--content-max), 100%);
+      margin-inline: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap">
+      <div class="logos-row">
+        <!-- GREY MAGAZINE: slot 380×100. Uncomment <img> when your asset is ready; add class `has-logo-image` on .gm-lockup. -->
+        <div class="logo-slot logo-slot--gm">
+          <div class="gm-lockup">
+            <!--
+            <img src="path/to/grey-magazine-logo.png" width="380" height="100" alt="Grey Magazine" decoding="async" fetchpriority="high" loading="eager" />
+            -->
+            <p class="gm-lockup-fallback">Grey Magazine</p>
+            <span class="gm-dim" aria-hidden="true">380 × 100</span>
+          </div>
+        </div>
+        <!-- Replace src below + trophy with your finals -->
+        <div class="logo-slot logo-slot--awards">
+          <div class="awards-brand">
+            <img class="awards-logo-ph" alt="Supreme Industry Awards — logo placeholder" width="200" height="52" decoding="async" fetchpriority="high" loading="eager"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='52'%3E%3Crect fill='%23f0f0f0' stroke='%23ccc' stroke-dasharray='3 3' width='200' height='52' rx='4'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='11' fill='%23999'%3E200 × 52%3C/text%3E%3C/svg%3E" />
+            <img class="trophy-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238f6b1f'/%3E%3Cstop offset='55%25' stop-color='%23c9a227'/%3E%3Cstop offset='100%25' stop-color='%23dcc062'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 14h32v6H12zm4 20h24v6H16zm12-34h0c2 10 12 17 24 22v10H8V22c12-5 22-12 24-22zM8 40h40v10H8z'/%3E%3C/svg%3E" width="56" height="56" alt="" decoding="async" aria-hidden="true" />
+          </div>
+          <p class="brand-text">Supreme Industry Awards</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="site-nav-bar">
+      <div class="wrap nav-bar-flex">
+        <div class="nav-controls-row" id="nav-controls-row">
+          <input id="site-nav-toggle" class="nav-toggle-input" type="checkbox" autocomplete="off" />
+          <label class="nav-burger" for="site-nav-toggle" aria-expanded="false" aria-controls="primary-navigation">
+            <span class="nav-burger-line" aria-hidden="true"></span>
+            <span class="nav-burger-line" aria-hidden="true"></span>
+            <span class="nav-burger-line" aria-hidden="true"></span>
+            <span class="sr-only-nav">Toggle menu</span>
+          </label>
+        </div>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+          <div class="primary-nav__item">
+            <a href="#">Home</a>
+          </div>
+          <details class="primary-nav__item nav-dropdown">
+            <summary>
+              <span>Grey Magazine</span>
+              <span class="nav-submenu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                  <path d="M6 10l6 5 6-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="dropdown-panel">
+              <a href="#">Latest Issues</a>
+              <a href="#">Advertise</a>
+              <a href="#">Subscriptions</a>
+            </div>
+          </details>
+          <details class="primary-nav__item nav-dropdown">
+            <summary>
+              <span>Supreme Industry Awards</span>
+              <span class="nav-submenu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                  <path d="M6 10l6 5 6-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="dropdown-panel">
+              <a href="#">2026 Nomination</a>
+              <a href="#">Past Winners</a>
+              <a href="#">Event Gallery</a>
+            </div>
+          </details>
+          <div class="primary-nav__item">
+            <a href="#">Gallery</a>
+          </div>
+          <div class="primary-nav__item">
+            <a href="#">What’s On</a>
+          </div>
+          <div class="primary-nav__item">
+            <a href="#">Get in Contact</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Introduction -->
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="wrap">
+        <h1 id="intro-heading" class="intro__title">Presenting Grey Magazine in association with Supreme Industry Awards</h1>
+        <p class="intro__tagline">Showcasing your business in colour &amp; Celebrating Excellence</p>
+        <div class="intro__actions">
+          <a class="btn btn--muted" href="#">Get a Feature</a>
+          <a class="btn btn--muted" href="#">Awards Nominations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero__grid">
+        <div class="hero__trophy">
+          <figure class="aspect-box">
+            <span class="dim-label">560 × 700</span>
+            <img width="560" height="700" loading="lazy" decoding="async" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='700'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e8e8e8'/%3E%3Cstop offset='1' stop-color='%23d4d4d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23b)' width='560' height='700'/%3E%3Ctext x='50%25' y='49%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23999'%3ETrophy hero%3C/text%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' fill='%23aaa'%3E560 × 700%3C/text%3E%3C/svg%3E" />
+          </figure>
+        </div>
+        <div class="hero__center">
+          <h2 id="hero-heading">Supreme Industry Awards 2026 Now Open</h2>
+          <p class="lead">Are you a leader in your industry? Nominate yourself here. Be recognized among the best.</p>
+          <div class="countdown" aria-label="Days until event">
+            <span class="countdown__value">223</span>
+            <span class="countdown__divider" aria-hidden="true"></span>
+            <span class="countdown__unit">Days</span>
+          </div>
+          <div class="hero__cta">
+            <a class="btn btn--gold" href="#">Submit Nomination</a>
+          </div>
+        </div>
+        <div class="hero__right">
+          <div class="hero-gallery">
+            <figure class="aspect-box">
+              <span class="dim-label">260 × 195</span>
+              <img width="260" height="195" loading="lazy" decoding="async" alt=""
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='195'%3E%3Crect fill='%23eaeaea' width='260' height='195'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E260 × 195%3C/text%3E%3C/svg%3E" />
+            </figure>
+            <figure class="aspect-box">
+              <span class="dim-label">260 × 195</span>
+              <img width="260" height="195" loading="lazy" decoding="async" alt=""
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='195'%3E%3Crect fill='%23eaeaea' width='260' height='195'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E260 × 195%3C/text%3E%3C/svg%3E" />
+            </figure>
+            <figure class="aspect-box">
+              <span class="dim-label">260 × 195</span>
+              <img width="260" height="195" loading="lazy" decoding="async" alt=""
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='195'%3E%3Crect fill='%23eaeaea' width='260' height='195'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E260 × 195%3C/text%3E%3C/svg%3E" />
+            </figure>
+            <figure class="aspect-box">
+              <span class="dim-label">260 × 195</span>
+              <img width="260" height="195" loading="lazy" decoding="async" alt=""
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='195'%3E%3Crect fill='%23eaeaea' width='260' height='195'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E260 × 195%3C/text%3E%3C/svg%3E" />
+            </figure>
+          </div>
+          <p class="hero-gallery__below"><a href="#">View 2025 Awards Gala</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-column feature -->
+    <section class="split-feature">
+      <div class="wrap split-feature__grid">
+        <article class="split-card">
+          <div class="mini-logo-row">
+            <span class="mini-brand">Grey Magazine</span>
+          </div>
+          <p class="split-body">Elevating Africa’s leading entrepreneurs, brands, and innovators.</p>
+          <div class="mag-cover-wrap">
+            <figure class="mag-cover aspect-box">
+              <span class="dim-label">300 × 400</span>
+              <img width="300" height="400" loading="lazy" decoding="async" alt=""
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect fill='%23ddd' width='300' height='400'/%3E%3Ctext x='50%25' y='48%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='13'%3ECover%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23bbb' font-size='12'%3E300 × 400%3C/text%3E%3C/svg%3E" />
+            </figure>
+          </div>
+          <div class="btn-wrap">
+            <a class="btn btn--gold" href="#">Feature in the Magazine</a>
+          </div>
+        </article>
+        <article class="split-card">
+          <div class="mini-logo-row">
+            <img class="trophy-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 56 56'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238f6b1f'/%3E%3Cstop offset='55%25' stop-color='%23c9a227'/%3E%3Cstop offset='100%25' stop-color='%23dcc062'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g2)' d='M12 14h32v6H12zm4 20h24v6H16zm12-34c2 10 12 17 24 22v10H8V22c12-5 22-12 24-22zM8 40h40v10H8z'/%3E%3C/svg%3E" width="40" height="40" alt="" decoding="async" aria-hidden="true" />
+            <span class="mini-brand">Supreme Industry Awards</span>
+          </div>
+          <p class="split-body">Recognising and celebrating exceptional achievement, leadership, and innovation across Africa’s diverse industries.</p>
+          <div class="btn-wrap">
+            <a class="btn btn--gold" href="#">View 2025 Awards Gala</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Four-column CTAs -->
+    <section class="cta-grid-section" aria-label="Products and nominations">
+      <div class="wrap">
+        <div class="cta-grid">
+          <div class="cta-tile">
+            <p class="cta-tile__text">Top 50 Influential Leaders R200</p>
+            <a class="btn btn--gold" href="#">Nominate Now</a>
+          </div>
+          <div class="cta-tile">
+            <figure class="cta-tile__img">
+              <div class="aspect-box">
+                <span class="dim-label">260 × 195</span>
+                <img width="260" height="195" loading="lazy" decoding="async" alt=""
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='195'%3E%3Crect fill='%23eaeaea' width='260' height='195'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E260 × 195%3C/text%3E%3C/svg%3E" />
+              </div>
+            </figure>
+            <p class="cta-tile__text">Magazine Editions Starting R99 each</p>
+            <a class="btn btn--gold" href="#">Subscribe Now</a>
+          </div>
+          <div class="cta-tile">
+            <figure class="cta-tile__img">
+              <div class="aspect-box">
+                <span class="dim-label">260 × 195</span>
+                <img width="260" height="195" loading="lazy" decoding="async" alt=""
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='195'%3E%3Crect fill='%23eaeaea' width='260' height='195'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E260 × 195%3C/text%3E%3C/svg%3E" />
+              </div>
+            </figure>
+            <!-- Note: typography matches supplied mock wording -->
+            <p class="cta-tile__text">Buy Vuuzzina Allernents R150 each</p>
+            <a class="btn btn--gold" href="#">Order Now</a>
+          </div>
+          <div class="cta-tile">
+            <figure class="cta-tile__img">
+              <div class="aspect-box">
+                <span class="dim-label">260 × 195</span>
+                <img width="260" height="195" loading="lazy" decoding="async" alt=""
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='195'%3E%3Crect fill='%23eaeaea' width='260' height='195'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E260 × 195%3C/text%3E%3C/svg%3E" />
+              </div>
+            </figure>
+            <p class="cta-tile__text">Buy Physical Magazines from R200 each</p>
+            <a class="btn btn--gold" href="#">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / portraits -->
+    <section class="closing" aria-labelledby="closing-heading">
+      <div class="wrap">
+        <h2 id="closing-heading">Ready to be seen, recognised &amp; celebrated?</h2>
+        <div class="portrait-row">
+          <figure class="aspect-box">
+            <span class="dim-label">220 × 360</span>
+            <img width="220" height="360" loading="lazy" decoding="async" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='360'%3E%3Crect fill='%23dcdcdc' width='220' height='360'/%3E%3Ctext transform='rotate(-90 110 180)' x='110' y='188' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E220 × 360%3C/text%3E%3C/svg%3E" />
+          </figure>
+          <figure class="aspect-box">
+            <span class="dim-label">220 × 360</span>
+            <img width="220" height="360" loading="lazy" decoding="async" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='360'%3E%3Crect fill='%23dcdcdc' width='220' height='360'/%3E%3Ctext transform='rotate(-90 110 180)' x='110' y='188' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E220 × 360%3C/text%3E%3C/svg%3E" />
+          </figure>
+          <figure class="aspect-box">
+            <span class="dim-label">220 × 360</span>
+            <img width="220" height="360" loading="lazy" decoding="async" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='360'%3E%3Crect fill='%23dcdcdc' width='220' height='360'/%3E%3Ctext transform='rotate(-90 110 180)' x='110' y='188' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E220 × 360%3C/text%3E%3C/svg%3E" />
+          </figure>
+          <figure class="aspect-box">
+            <span class="dim-label">220 × 360</span>
+            <img width="220" height="360" loading="lazy" decoding="async" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='360'%3E%3Crect fill='%23dcdcdc' width='220' height='360'/%3E%3Ctext transform='rotate(-90 110 180)' x='110' y='188' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='12'%3E220 × 360%3C/text%3E%3C/svg%3E" />
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-meta">
+    <p>
+      Swap each image <code>src</code> when your finals are ready. Grey Magazine: uncomment the <code>&lt;img&gt;</code> in <code>.gm-lockup</code> and add class <code>has-logo-image</code> there when your logo is in place (target slot <strong>380×100</strong>).
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var mq = window.matchMedia("(max-width: 900px)");
+      var toggle = document.getElementById("site-nav-toggle");
+      var nav = document.getElementById("primary-navigation");
+      var burger = document.querySelector("label.nav-burger");
+      var row = document.getElementById("nav-controls-row");
+
+      if (!toggle || !nav || !burger || !row) return;
+
+      function toggleBodyScroll(lock) {
+        document.body.classList.toggle("nav-drawer-open", lock);
+      }
+
+      function syncAria() {
+        burger.setAttribute("aria-expanded", toggle.checked ? "true" : "false");
+      }
+
+      function applyMobileChrome() {
+        if (mq.matches) {
+          toggle.disabled = false;
+          if (toggle.checked) {
+            nav.classList.add("is-open");
+            row.classList.add("nav-open");
+            toggleBodyScroll(true);
+          } else {
+            nav.classList.remove("is-open");
+            row.classList.remove("nav-open");
+            toggleBodyScroll(false);
+          }
+        } else {
+          nav.classList.remove("is-open");
+          row.classList.remove("nav-open");
+          toggle.checked = false;
+          toggle.disabled = true;
+          toggleBodyScroll(false);
+        }
+        syncAria();
+      }
+
+      toggle.addEventListener("change", applyMobileChrome);
+      mq.addEventListener ? mq.addEventListener("change", applyMobileChrome) : mq.addListener && mq.addListener(applyMobileChrome);
+      window.addEventListener("resize", applyMobileChrome);
+      applyMobileChrome();
+    })();
+  </script>
+</body>
+</html>
