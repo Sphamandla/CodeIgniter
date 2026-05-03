@@ -292,36 +292,47 @@
       gap: 0;
     }
 
-    .nav-toggle {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    .nav-controls-row {
+      display: none;
+      width: 100%;
+      flex-shrink: 0;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 52px;
+    }
+
+    .nav-toggle-input {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
     }
 
     .nav-burger {
-      display: none;
+      display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 6px;
       width: 44px;
       height: 44px;
-      padding: 10px;
-      margin: 0.35rem 0 0.35rem auto;
-      border: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 11px;
+      margin: 0;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.22);
       border-radius: var(--radius-btn);
-      background: var(--white);
+      background: rgba(255, 255, 255, 0.95);
       cursor: pointer;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
-    .nav-burger span {
+    .nav-burger-line {
       display: block;
       height: 2px;
       width: 100%;
@@ -329,18 +340,20 @@
       border-radius: 1px;
       transition: transform 0.25s ease, opacity 0.2s ease;
       transform-origin: center;
+      pointer-events: none;
     }
 
-    .nav-toggle:checked ~ .nav-burger span:nth-child(1) {
-      transform: translateY(9px) rotate(45deg);
+    .nav-controls-row.nav-open .nav-burger-line:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
     }
 
-    .nav-toggle:checked ~ .nav-burger span:nth-child(2) {
+    .nav-controls-row.nav-open .nav-burger-line:nth-child(2) {
       opacity: 0;
+      transform: scaleX(0);
     }
 
-    .nav-toggle:checked ~ .nav-burger span:nth-child(3) {
-      transform: translateY(-9px) rotate(-45deg);
+    .nav-controls-row.nav-open .nav-burger-line:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
     }
 
     .primary-nav {
@@ -352,7 +365,9 @@
       font-size: 0.78rem;
       font-weight: 500;
       letter-spacing: 0.02em;
-      flex: 1 1 100%;
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
     }
 
     .primary-nav__item > a {
@@ -372,13 +387,22 @@
       text-decoration: none;
     }
 
-    .caret {
-      width: 0;
-      height: 0;
-      border-left: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-top: 5px solid var(--text-dark);
-      margin-top: 2px;
+    .nav-submenu-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-inline-start: auto;
+      color: rgba(51, 51, 51, 0.75);
+      transition: transform 0.2s ease;
+    }
+
+    .nav-submenu-icon svg {
+      width: 14px;
+      height: 14px;
+      display: block;
     }
 
     details.nav-dropdown {
@@ -390,15 +414,45 @@
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.65rem;
       padding: 0.9rem 1rem;
       user-select: none;
-      max-width: 100%;
+      width: 100%;
       box-sizing: border-box;
+      text-align: start;
+      position: relative;
     }
 
     details.nav-dropdown summary::-webkit-details-marker {
       display: none;
+    }
+
+    details.nav-dropdown summary::marker,
+    details.nav-dropdown summary::-moz-list-bullet {
+      display: none;
+    }
+
+    details.nav-dropdown[open] summary .nav-submenu-icon {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-submenu-icon,
+      .nav-burger-line {
+        transition: none;
+      }
+    }
+
+    .sr-only-nav {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     details.nav-dropdown summary:hover {
@@ -434,32 +488,34 @@
 
     @media (max-width: 900px) {
       .nav-bar-flex {
-        justify-content: flex-end;
-        align-items: flex-start;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        justify-content: flex-start;
       }
 
-      .nav-burger {
+      .nav-controls-row {
         display: flex;
-        z-index: 2;
+        order: 0;
       }
 
       .primary-nav {
         display: none;
+        order: 1;
         flex-direction: column;
         align-items: stretch;
+        align-self: stretch;
         min-width: 0;
-        width: 100%;
-        flex-basis: 100%;
+        flex: 0 0 auto;
         max-height: min(70vh, 520px);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        border-top: 1px solid rgba(0, 0, 0, 0.08);
-        margin-top: 0.25rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
         padding-bottom: 0.5rem;
-        background: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.6);
       }
 
-      .nav-toggle:checked ~ .primary-nav {
+      .primary-nav.is-open {
         display: flex;
       }
 
@@ -492,7 +548,7 @@
     }
 
     @supports selector(:focus-visible) {
-      .nav-toggle:focus-visible + .nav-burger {
+      .nav-toggle-input:focus-visible + .nav-burger {
         outline: 2px solid var(--gold-mid);
         outline-offset: 2px;
       }
@@ -940,20 +996,27 @@
     <!-- Navigation -->
     <div class="site-nav-bar">
       <div class="wrap nav-bar-flex">
-        <input id="site-nav-toggle" class="nav-toggle" type="checkbox" />
-        <label class="nav-burger" for="site-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </label>
+        <div class="nav-controls-row" id="nav-controls-row">
+          <input id="site-nav-toggle" class="nav-toggle-input" type="checkbox" autocomplete="off" />
+          <label class="nav-burger" for="site-nav-toggle" aria-expanded="false" aria-controls="primary-navigation">
+            <span class="nav-burger-line" aria-hidden="true"></span>
+            <span class="nav-burger-line" aria-hidden="true"></span>
+            <span class="nav-burger-line" aria-hidden="true"></span>
+            <span class="sr-only-nav">Toggle menu</span>
+          </label>
+        </div>
         <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
           <div class="primary-nav__item">
             <a href="#">Home</a>
           </div>
           <details class="primary-nav__item nav-dropdown">
             <summary>
-              Grey Magazine
-              <span class="caret" aria-hidden="true"></span>
+              <span>Grey Magazine</span>
+              <span class="nav-submenu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                  <path d="M6 10l6 5 6-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
             </summary>
             <div class="dropdown-panel">
               <a href="#">Latest Issues</a>
@@ -963,8 +1026,12 @@
           </details>
           <details class="primary-nav__item nav-dropdown">
             <summary>
-              Supreme Industry Awards
-              <span class="caret" aria-hidden="true"></span>
+              <span>Supreme Industry Awards</span>
+              <span class="nav-submenu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                  <path d="M6 10l6 5 6-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
             </summary>
             <div class="dropdown-panel">
               <a href="#">2026 Nomination</a>
@@ -1165,29 +1232,48 @@
 
   <script>
     (function () {
-      var toggle = document.getElementById("site-nav-toggle");
-      var burger = document.querySelector("label.nav-burger");
-      if (!toggle || !burger) return;
       var mq = window.matchMedia("(max-width: 900px)");
-      function sync() {
+      var toggle = document.getElementById("site-nav-toggle");
+      var nav = document.getElementById("primary-navigation");
+      var burger = document.querySelector("label.nav-burger");
+      var row = document.getElementById("nav-controls-row");
+
+      if (!toggle || !nav || !burger || !row) return;
+
+      function toggleBodyScroll(lock) {
+        document.body.classList.toggle("nav-drawer-open", lock);
+      }
+
+      function syncAria() {
         burger.setAttribute("aria-expanded", toggle.checked ? "true" : "false");
+      }
+
+      function applyMobileChrome() {
         if (mq.matches) {
-          document.body.classList.toggle("nav-drawer-open", toggle.checked);
+          toggle.disabled = false;
+          if (toggle.checked) {
+            nav.classList.add("is-open");
+            row.classList.add("nav-open");
+            toggleBodyScroll(true);
+          } else {
+            nav.classList.remove("is-open");
+            row.classList.remove("nav-open");
+            toggleBodyScroll(false);
+          }
         } else {
-          document.body.classList.remove("nav-drawer-open");
+          nav.classList.remove("is-open");
+          row.classList.remove("nav-open");
+          toggle.checked = false;
+          toggle.disabled = true;
+          toggleBodyScroll(false);
         }
+        syncAria();
       }
-      toggle.addEventListener("change", sync);
-      sync();
-      if (mq.addEventListener) mq.addEventListener("change", sync);
-      else if (mq.addListener) mq.addListener(sync);
-      var mqWide = window.matchMedia("(min-width: 901px)");
-      function onWide(e) {
-        if (e.matches) toggle.checked = false;
-        sync();
-      }
-      if (mqWide.addEventListener) mqWide.addEventListener("change", onWide);
-      else if (mqWide.addListener) mqWide.addListener(onWide);
+
+      toggle.addEventListener("change", applyMobileChrome);
+      mq.addEventListener ? mq.addEventListener("change", applyMobileChrome) : mq.addListener && mq.addListener(applyMobileChrome);
+      window.addEventListener("resize", applyMobileChrome);
+      applyMobileChrome();
     })();
   </script>
 </body>
